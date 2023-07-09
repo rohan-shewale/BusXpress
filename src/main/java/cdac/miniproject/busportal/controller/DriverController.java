@@ -15,7 +15,7 @@ import cdac.miniproject.busportal.service.BusService;
 import cdac.miniproject.busportal.service.DriverService;
 
 @RestController
-@CrossOrigin
+@CrossOrigin(origins = "http://localhost:3000")
 public class DriverController {
 
 	@Autowired
@@ -36,6 +36,12 @@ public class DriverController {
 	@GetMapping("/driver-details")
 	public List<Driver> get() {
 		return driverService.getAllDrivers();
+	}
+	
+	@PostMapping("/update-driver")
+	public String update(@RequestBody Driver d) {
+		driverService.update(d);
+		return "Updated !";
 	}
 	
 }

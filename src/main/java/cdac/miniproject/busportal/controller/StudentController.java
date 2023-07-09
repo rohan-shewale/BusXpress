@@ -4,9 +4,11 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import cdac.miniproject.busportal.entity.Bus;
@@ -14,7 +16,7 @@ import cdac.miniproject.busportal.entity.Student;
 import cdac.miniproject.busportal.service.StudentService;
 
 @RestController
-@CrossOrigin
+@CrossOrigin(origins = "http://localhost:3000")
 public class StudentController {
 	
 	@Autowired
@@ -35,4 +37,16 @@ public class StudentController {
 	public List<Student> get() {
 		return studentService.getAllStudents();
 	}
+	
+	@PostMapping("/update-student")
+	public String update(@RequestBody Student s) {
+		studentService.update(s);
+		return "Updated !";
+	}
+	
+	@DeleteMapping("/delete-student")
+    public String deleteStudent(@RequestBody Student request) {
+        studentService.delete(request.getStudent_id());
+        return "deleted";
+    }
 }

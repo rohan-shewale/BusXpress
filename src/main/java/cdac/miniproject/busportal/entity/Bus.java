@@ -26,7 +26,7 @@ public class Bus {
 //	@OneToOne
 //	private Driver driver;
 	
-//	@OneToMany(mappedBy = "bus", cascade = CascadeType.ALL)
+//	@OneToMany(cascade = CascadeType.ALL)
 //	private List<Student> students;
 	
 	public Bus() {

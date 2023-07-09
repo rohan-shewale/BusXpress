@@ -7,13 +7,14 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import cdac.miniproject.busportal.entity.Bus;
 import cdac.miniproject.busportal.service.BusService;
 
 @RestController
-@CrossOrigin
+@CrossOrigin(origins = "http://localhost:3000")
 public class BusController {
 
 	@Autowired
@@ -29,4 +30,15 @@ public class BusController {
 	public List<Bus> get() {
 		return busService.getAllBus();
 	}
+	
+	@PostMapping("/update-bus")
+	public String update(@RequestBody Bus bus) {
+		return busService.update(bus);
+	}
+	
+	@PostMapping("/get-bus")
+	public Bus detailsBusId(@RequestParam("busId") int busId) {
+	    return busService.getBus(busId);
+	}
+
 }
